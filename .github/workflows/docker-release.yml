@@ -1,14 +1,10 @@
 name: Docker Release
 
+# Manual only for now: a release is `gh workflow run docker-release.yml`
+# (or Actions -> Run workflow) on main. Restore the pull_request and push
+# triggers to release on every merge again.
 on:
-  pull_request:
-    branches:
-      - main
-  push:
-    tags:
-      - "*"
-    branches:
-      - main
+  workflow_dispatch:
 
 concurrency:
   cancel-in-progress: true
